@@ -20,27 +20,6 @@ Open [http://localhost:3000](http://localhost:3000). Optional API keys can be sa
 
 ---
 
-## Deploy on Cloudflare Workers (OpenNext)
-
-This repository is pre-configured for **Cloudflare Workers** via `@opennextjs/cloudflare` (`apps/web/wrangler.jsonc` & `apps/web/open-next.config.ts`).
-
-### Option 1: Cloudflare Dashboard (Git Integration — Recommended)
-1. In **Cloudflare Dashboard -> Workers & Pages -> Create -> Import a repository**, select `buildbyaditya/Civic-AI`.
-2. Configure the build settings:
-   - **Root directory:** `apps/web`
-   - **Build command:** `npm run cf:build`
-   - **Deploy command:** `npx wrangler deploy`
-3. *(Optional)* Add server-side runtime secrets under **Settings -> Variables and Secrets** (`GEMINI_API_KEY`, `GOOGLE_MAPS_SERVER_API_KEY`, `NEXT_PUBLIC_GOOGLE_MAPS_JS_KEY`), or leave empty and let users configure keys locally in browser IndexedDB via `/settings`.
-
-### Option 2: CLI Deploy via Wrangler
-```bash
-cd apps/web
-npm install
-npx wrangler login
-npm run deploy
-```
-
----
 
 ## Documentation Blueprint (19 Documents)
 
