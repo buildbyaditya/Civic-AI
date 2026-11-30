@@ -64,8 +64,16 @@ export default function HomePage() {
             fetch(`/api/v1/aqi/current?lat=${lat}&lng=${lng}`, { headers: authHeaders }),
             fetch(`/api/v1/maps/reverse-geocode?lat=${lat}&lng=${lng}`, { headers: authHeaders }),
           ]);
-          const aq = aqResp.ok ? await aqResp.json() : null;
-          const geo = geoResp.ok ? await geoResp.json() : null;
+          const aq = aqResp.ok
+            ? ((await aqResp.json()) as Partial<CityAqiProfile> & { source?: string })
+            : null;
+          const geo = geoResp.ok
+            ? ((await geoResp.json()) as {
+                city?: string;
+                streetAddress?: string;
+                wardOrLocality?: string;
+              })
+            : null;
           if (aq) {
             setGpsCityOverride({
               ...selectedCity,
