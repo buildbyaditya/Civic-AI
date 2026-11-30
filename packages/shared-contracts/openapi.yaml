@@ -1,0 +1,36 @@
+openapi: 3.1.0
+info:
+  title: CIVIC AI Core & Environmental API
+  version: 1.0.0
+  description: Shared contract-first API powering Phase 1 Web PWA (TypeScript) and Phase 2 Dart/Flutter Native iOS & Android.
+servers:
+  - url: /api/v1
+paths:
+  /aqi/current:
+    get:
+      summary: Fetch cached hyperlocal NAQI, 7 pollutants, WHO 2021 multiplier, weather, and GRAP stage.
+      parameters:
+        - name: city
+          in: query
+          schema: { type: string }
+        - name: lat
+          in: query
+          schema: { type: number }
+        - name: lng
+          in: query
+          schema: { type: number }
+      responses:
+        '200':
+          description: Hyperlocal AQI snapshot
+  /reports/analyze:
+    post:
+      summary: Run multimodal civic/environmental triage, PII redaction flags, duplicate check, and AQI attachment.
+      responses:
+        '200':
+          description: Structured AI triage proposal
+  /escalations/draft:
+    post:
+      summary: Generate an editable, statute-grounded municipal, SPCB, CPGRAMS, or RTI Act 2005 letter draft.
+      responses:
+        '200':
+          description: Grounded citizen-editable draft

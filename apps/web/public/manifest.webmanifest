@@ -1,0 +1,41 @@
+{
+  "name": "Civic AI — Clean Streets, Air Quality & Municipal Action",
+  "short_name": "Civic AI",
+  "description": "Snap a photo or speak live to report water leaks, blocked drainage, dirty water, waste dumps, open burning, and civic hazards with automatic coordinates and Civic AI Sarthi municipal workflows.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F5F0",
+  "theme_color": "#141413",
+  "orientation": "portrait-primary",
+  "categories": ["utilities", "weather", "government"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Report Issue",
+      "short_name": "Report",
+      "url": "/report"
+    },
+    {
+      "name": "Live Map",
+      "short_name": "Map",
+      "url": "/map"
+    },
+    {
+      "name": "Action Guides",
+      "short_name": "Guides",
+      "url": "/solve"
+    },
+    {
+      "name": "Civic AI Sarthi",
+      "short_name": "Sarthi",
+      "url": "/municipality"
+    }
+  ]
+}

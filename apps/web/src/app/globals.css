@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+:root {
+  /* Grounded, Quiet Editorial Civic Palette — Zero Gradients, Zero Neon */
+  --bg-page: #F6F5F0;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EFEDE6;
+  --border-subtle: #E5E2DA;
+  --border-strong: #CFCBC0;
+
+  --ink-primary: #141413;
+  --ink-secondary: #44403C;
+  --ink-muted: #78716C;
+
+  /* Single restrained interactive accent */
+  --accent: #0F4C81;
+  --accent-hover: #0B3A63;
+
+  /* Semantic data colors (used ONLY for AQI readings & status dots/text) */
+  --aqi-good: #15803D;
+  --aqi-satisfactory: #4D7C0F;
+  --aqi-moderate: #A16207;
+  --aqi-poor: #C2410C;
+  --aqi-very-poor: #B91C1C;
+  --aqi-severe: #7F1D1D;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+}
+
+.font-editorial {
+  font-family: "Instrument Serif", Georgia, Cambria, serif;
+  letter-spacing: -0.015em;
+}
+
+.font-display {
+  font-family: "Plus Jakarta Sans", "Inter", -apple-system, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Quiet Hairline Surface */
+.civic-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Scrollbar-free horizontal option strip on mobile, cleanly aligned on desktop */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.option-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.option-strip::-webkit-scrollbar {
+  display: none;
+}
+.option-strip > * {
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+  .option-strip {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
+/* Clean Optical Scanner Beam for Photo Auto-Fill */
+.scan-beam {
+  background: linear-gradient(
+    180deg,
+    rgba(20, 20, 19, 0) 0%,
+    rgba(15, 76, 129, 0.22) 88%,
+    rgba(15, 76, 129, 0.9) 100%
+  );
+  border-bottom: 2px solid #0F4C81;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

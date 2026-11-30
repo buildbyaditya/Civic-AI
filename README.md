@@ -1,9 +1,44 @@
 # CIVIC AI
 
-CIVIC AI is a Gemini-powered web platform for Indian cities that turns 30-second citizen reports on waste management, civic hygiene, air quality (AQI), and climate hazards into verified municipal cleanups alongside practical steps citizens can take right away.
+Civic AI is an anti-slop, mobile-first Next.js 15 web platform (PWA) for Indian cities that turns photo and live voice/camera citizen reports on water leakage, drainage, dirty water, waste management, air quality (AQI), and civic infrastructure into auto-filled, geotagged municipal tickets — paired with **Civic AI Sarthi** and a 6-step Municipal Waste & E-Waste Recycling Desk.
 
-- **Phase 1 (Now):** Mobile-first Responsive Web App (PWA) for citizens, RWAs, and municipal/SPCB operators.
-- **Phase 2 (Next):** Single-codebase Dart / Flutter native iOS and Android app sharing the same OpenAPI 3.1 contracts, Firebase backend, and Material 3 design tokens.
+- **Citizen Workspace (`/`, `/report`, `/map`, `/solve`, `/cases`):** Live 500m NAQI telemetry, 1-tap photo or Civic AI Live auto-filled reporting with Google Maps coordinates, water/drainage & SWM Rules 2026 guides, and RTI/CPGRAMS letter drafting.
+- **Municipality Workspace (`/municipality`):** **Civic AI Sarthi** daily briefing, live voice dispatch, per-report summaries/CTAs, and the 6-Step Waste & E-Waste Recycling Process (`1. Pick Up -> 2. Receiving -> 3. Sortation -> 4. Hazard Removal -> 5. Processing -> 6. Settlement and Reporting`).
+- **Admin & Privacy Settings (`/admin`, `/settings`, `/login`):** Role-based workspaces, configurable SLA rules, audit trail, and private browser IndexedDB API key storage (no `.env` file required).
+
+---
+
+## Run Locally
+
+```bash
+cd apps/web
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). Optional API keys can be saved privately inside your browser's IndexedDB at `/settings` (or in a local ignored `.env.local` based on `apps/web/.env.example`).
+
+---
+
+## Deploy on Cloudflare Workers (OpenNext)
+
+This repository is pre-configured for **Cloudflare Workers** via `@opennextjs/cloudflare` (`apps/web/wrangler.jsonc` & `apps/web/open-next.config.ts`).
+
+### Option 1: Cloudflare Dashboard (Git Integration — Recommended)
+1. In **Cloudflare Dashboard -> Workers & Pages -> Create -> Import a repository**, select `buildbyaditya/Civic-AI`.
+2. Configure the build settings:
+   - **Root directory:** `apps/web`
+   - **Build command:** `npm run cf:build`
+   - **Deploy command:** `npx wrangler deploy`
+3. *(Optional)* Add server-side runtime secrets under **Settings -> Variables and Secrets** (`GEMINI_API_KEY`, `GOOGLE_MAPS_SERVER_API_KEY`, `NEXT_PUBLIC_GOOGLE_MAPS_JS_KEY`), or leave empty and let users configure keys locally in browser IndexedDB via `/settings`.
+
+### Option 2: CLI Deploy via Wrangler
+```bash
+cd apps/web
+npm install
+npx wrangler login
+npm run deploy
+```
 
 ---
 
